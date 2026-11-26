@@ -1,0 +1,37 @@
+digraph Process {
+  graph [rankdir=TB, bgcolor="white", fontname="Arial", pad="0.3", nodesep="0.3", ranksep="0.4", label="Обработка видеопотока и регистрация событий", labelloc=t, fontsize=22];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=12, color="#CED6E0", fillcolor="#F3F6FA", margin="0.18,0.12"];
+  edge [color="#59697D", arrowsize=0.7, fontname="Arial", fontsize=10];
+  camera [label="Камера\nВидеопоток", fillcolor="#DCE9FA"];
+  result [label="Производственный учёт\nСчётчик и журнал событий", fillcolor="#DCE9FA"];
+  subgraph cluster_system {
+    label="Граница информационной системы"; fontname="Arial"; fontsize=15; color="#A3B6CF"; style="rounded"; margin=18;
+    capture [label="Получение кадров\nи временных меток"];
+    select [label="Выбор кадров\nс частотой F"];
+    queue [label="Ограниченная\nочередь кадров"];
+    detect [label="Распознавание\nc обработчиков"];
+    order [label="Упорядочение результатов\nпо времени кадров"];
+    track [label="Отслеживание\nобъектов"];
+    cross [label="Проверка последовательного\nпересечения двух линий"];
+    event [label="Одно событие учёта\nна объект"];
+    buffer [label="Локальное сохранение\nсобытия"];
+    send [label="Доставка на сервер\nи повторные попытки"];
+    server [label="Запись и подтверждение\nна сервере", fillcolor="#E2F1E8"];
+    video [label="Параллельная запись\nконтрольного видео", fillcolor="#FFF3D9"];
+    capture -> select -> queue -> detect -> order -> track -> cross -> event -> buffer -> send -> server;
+    capture -> video [label="Отдельный поток", constraint=false];
+    cross -> video [label="Спорный эпизод", style=dashed, constraint=false];
+    server -> buffer [label="Подтверждение", style=dashed, constraint=false];
+    {rank=same; cross;video;}
+  }
+  reference [label="Ручная разметка видео\nЧисло мешков и время пересечений", fillcolor="#FFF3D9"];
+  quality [label="Ошибка количества и F1\nСопоставление событий", fillcolor="#E2F1E8"];
+  latency [label="P95 задержки регистрации\nПересечение → подтверждение", fillcolor="#E2F1E8"];
+  camera -> capture;
+  server -> result;
+  reference -> quality [style=dashed]; result -> quality [style=dashed];
+  reference -> latency [style=dashed,label="Начало отсчёта"];
+  server -> latency [style=dashed,label="Конец отсчёта"];
+  {rank=same; result;reference;}
+  {rank=same; quality;latency;}
+}

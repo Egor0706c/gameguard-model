@@ -1,0 +1,14 @@
+digraph Mindmap {
+  graph [rankdir=LR, bgcolor="white", fontname="Arial", pad="0.3", nodesep="0.3", ranksep="0.5", label="Ментальная карта системы подсчёта мешков", labelloc=t, fontsize=22];
+  node [shape=box,style="rounded,filled",fontname="Arial",fontsize=12,color="#CED6E0",fillcolor="#F3F6FA",margin="0.2,0.15"];
+  edge [color="#A3B6CF",arrowhead=none];
+  root [label="Подсчёт мешков\nпо видеопотоку",fillcolor="#DCE9FA",fontsize=17];
+  problem [label="Проблема\nПропуски и повторы\nОчередь кадров\nЗадержка доставки"];
+  people [label="Участники\nРуководитель производства\nИнженер сопровождения"];
+  flow [label="Процесс\nКамера и выбор кадров\nРаспознавание и трекинг\nКонтрольные линии\nЛокальный журнал и сервер"];
+  control [label="Управление\nЧастота анализа кадров\nЧисло обработчиков"];
+  metrics [label="Показатели\nОшибка количества\nF1 событий\nP95 задержки",fillcolor="#E2F1E8"];
+  data [label="Данные\nРазмеченное видео\nВремя распознавания\nЖурнал доставки"];
+  checks [label="Проверка\nОдин мешок одно событие\nПовторная доставка\nОтдельная проверочная выборка",fillcolor="#FFF3D9"];
+  root -> {problem people flow control metrics data checks};
+}
